@@ -1,0 +1,15 @@
+#!/bin/bash
+# Iterate over all files in the files/ folder one by one
+for file in files/*
+do
+    # Extract only the filename from the path
+    filename=$(basename "$file")
+    # Extract the first character of the filename
+    first_char="${filename:0:1}"
+    # Convert uppercase to lowercase
+    first_lower=$(echo "$first_char" | tr '[:upper:]' '[:lower:]')
+    # If the corresponding lowercase folder exists, move the file into it
+    if [ -d "$first_lower" ]; then
+        mv "$file" "$first_lower/"
+    fi
+done
